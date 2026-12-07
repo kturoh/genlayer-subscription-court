@@ -1,0 +1,26 @@
+# GenLayer Portal submission — Intelligent Contracts (type 52), slot 1 of 2
+# Account: turoh (0x833121cf5901cdeae06c8812ee2299e2188cd091)
+# Contract: Subscription Dispute Court — ~/workspace/genlayer/subscription-court/
+# Status: BUILT + DEPLOYED, NOT YET SUBMITTED (madam submits: reCAPTCHA + Submit)
+# Deployed 2026-12-07 via CLI 0.40.1 to StudioNet (gasless, chain 61999)
+# Contract: 0x2c1269AB146cdE13514720e0aa9eDcc06866EB97
+# Deploy tx: 0x07de084e42ef66f101ade2038de68a1fad7682e0932470d9963cc4ee94517cfd
+# Consensus: ACCEPTED (deploy result). Receipt: status 0x1 via direct Studio
+#   API RPC (eth_getTransactionReceipt) — verified 2026-12-07.
+# Tests: 54 passed, 0 failed (pytest tests/direct -v, 2026-12-07). genvm-lint clean.
+# Portal check 2026-12-07 ~14:00 WIB: weekly slots 0 of 2 used; Clarke
+#   f1ee93b5… and GenTopic 77396e1f… both still PENDING REVIEW (unchanged).
+
+Title (suggested):
+Subscription Dispute Court — dispute-resolution escrow for recurring subscriptions with validator consensus
+
+Description (suggested, 966/1000 chars — verified by count 5 Dec 2026, after the design fix):
+Subscription Dispute Court is a dispute-resolution escrow for recurring subscriptions on GenLayer. A subscriber locks GEN per billing period; the provider serves the period and records delivery evidence; the subscriber confirms (provider paid) or disputes a period (service down, not delivered). Disputed periods are settled by validator consensus: an LLM adjudicator weighs delivery evidence against the dispute claim under a fixed rubric (verdict + provider share), and every validator independently re-runs the adjudication and requires identical verdict, identical provider share, confidence ±20 — consensus binds the exact payout. Terminal state is written before any transfer (no double-pay). State machine: ACTIVE → PERIOD_FUNDED → DELIVERED → CONFIRMED/DISPUTED → ADJUDICATED (release/refund/split), plus period-timeout refund and cancel. Includes passing local tests and deterministic deadlines. Code: https://github.com/kturoh/genlayer-subscription-court
+
+Evidence:
+1. https://github.com/kturoh/genlayer-subscription-court (GITHUB REPOSITORY — repo created by madam 2026-12-05, code pushed 2026-12-07)
+2. https://explorer-studio.genlayer.com/address/0x2c1269AB146cdE13514720e0aa9eDcc06866EB97 (GENLAYER EXPLORER CONTRACT)
+
+NOTE: madam submits herself (reCAPTCHA + Submit). Do NOT submit before the
+repo holds the pushed code; portal needs both evidence URLs.
+Weekly slot: 1 of 2 used after this submission; slot 2 stays free.

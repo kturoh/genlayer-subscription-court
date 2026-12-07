@@ -1,0 +1,78 @@
+INFO: File `gltest.config.yaml` found in the current directory, using it
+INFO: Clearing artifacts directory: artifacts
+INFO: Using the following configuration:
+INFO:   RPC URL: http://127.0.0.1:4000/api
+INFO:   Selected Network: localnet
+INFO:   Available networks: ['localnet', 'studio_devnet', 'studionet', 'testnet_bradbury', 'testnet_clarke']
+INFO:   Selected chain type: localnet
+INFO:   Available chains: localnet, studio_devnet, studionet, testnet_bradbury, testnet_clarke
+INFO:   Contracts directory: contracts
+INFO:   Artifacts directory: artifacts
+INFO:   Environment: .env
+INFO:   Default wait interval: 3000 ms
+INFO:   Default wait retries: 50
+INFO:   Leader only mode: False
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/hatch/workspace/genlayer/subscription-court/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/hatch/workspace/genlayer/subscription-court
+configfile: pyproject.toml
+plugins: genlayer-test-0.30.2
+collecting ... collected 54 items
+
+tests/direct/test_subscription_court.py::test_create_and_read_fields PASSED [  1%]
+tests/direct/test_subscription_court.py::test_total_subscriptions_counts PASSED [  3%]
+tests/direct/test_subscription_court.py::test_create_rejects_value_mismatch PASSED [  5%]
+tests/direct/test_subscription_court.py::test_create_rejects_zero_amount PASSED [  7%]
+tests/direct/test_subscription_court.py::test_create_rejects_same_subscriber_and_provider PASSED [  9%]
+tests/direct/test_subscription_court.py::test_create_rejects_zero_address_provider PASSED [ 11%]
+tests/direct/test_subscription_court.py::test_create_rejects_bad_period_days[0] PASSED [ 12%]
+tests/direct/test_subscription_court.py::test_create_rejects_bad_period_days[91] PASSED [ 14%]
+tests/direct/test_subscription_court.py::test_create_rejects_bad_dispute_days[0] PASSED [ 16%]
+tests/direct/test_subscription_court.py::test_create_rejects_bad_dispute_days[31] PASSED [ 18%]
+tests/direct/test_subscription_court.py::test_unknown_subscription_id_rejected PASSED [ 20%]
+tests/direct/test_subscription_court.py::test_unknown_period_id_rejected PASSED [ 22%]
+tests/direct/test_subscription_court.py::test_happy_path_confirm_pays_provider_full_period PASSED [ 24%]
+tests/direct/test_subscription_court.py::test_fund_next_period_only_after_terminal PASSED [ 25%]
+tests/direct/test_subscription_court.py::test_fund_next_period_requires_subscriber PASSED [ 27%]
+tests/direct/test_subscription_court.py::test_only_provider_can_deliver PASSED [ 29%]
+tests/direct/test_subscription_court.py::test_only_subscriber_can_confirm PASSED [ 31%]
+tests/direct/test_subscription_court.py::test_confirm_requires_delivered_state PASSED [ 33%]
+tests/direct/test_subscription_court.py::test_double_confirm_rejected PASSED [ 35%]
+tests/direct/test_subscription_court.py::test_deliver_twice_rejected PASSED [ 37%]
+tests/direct/test_subscription_court.py::test_deliver_after_period_deadline_rejected PASSED [ 38%]
+tests/direct/test_subscription_court.py::test_deliver_rejects_empty_evidence_and_bad_url PASSED [ 40%]
+tests/direct/test_subscription_court.py::test_timeout_refund_after_period_deadline PASSED [ 42%]
+tests/direct/test_subscription_court.py::test_timeout_refund_before_deadline_rejected PASSED [ 44%]
+tests/direct/test_subscription_court.py::test_refunded_period_is_final PASSED [ 46%]
+tests/direct/test_subscription_court.py::test_silent_subscriber_collect_after_dispute_window PASSED [ 48%]
+tests/direct/test_subscription_court.py::test_collect_before_window_and_confirm_after_window_rejected PASSED [ 50%]
+tests/direct/test_subscription_court.py::test_cancel_by_subscriber PASSED [ 51%]
+tests/direct/test_subscription_court.py::test_cancel_by_provider PASSED  [ 53%]
+tests/direct/test_subscription_court.py::test_cancel_rejected_for_third_party PASSED [ 55%]
+tests/direct/test_subscription_court.py::test_cancel_twice_rejected PASSED [ 57%]
+tests/direct/test_subscription_court.py::test_in_flight_period_still_settles_after_cancel PASSED [ 59%]
+tests/direct/test_subscription_court.py::test_no_funding_after_cancel PASSED [ 61%]
+tests/direct/test_subscription_court.py::test_dispute_flow_and_second_dispute_rejected PASSED [ 62%]
+tests/direct/test_subscription_court.py::test_only_subscriber_can_dispute PASSED [ 64%]
+tests/direct/test_subscription_court.py::test_dispute_rejects_empty_claim_or_evidence PASSED [ 66%]
+tests/direct/test_subscription_court.py::test_dispute_requires_delivered_state PASSED [ 68%]
+tests/direct/test_subscription_court.py::test_adjudicate_release_pays_provider_full_period PASSED [ 70%]
+tests/direct/test_subscription_court.py::test_adjudicate_refund PASSED   [ 72%]
+tests/direct/test_subscription_court.py::test_adjudicate_split PASSED    [ 74%]
+tests/direct/test_subscription_court.py::test_adjudicate_with_evidence_url_uses_fetched_page PASSED [ 75%]
+tests/direct/test_subscription_court.py::test_adjudicate_tolerates_dead_evidence_url PASSED [ 77%]
+tests/direct/test_subscription_court.py::test_adjudicate_rejects_unparsable_llm PASSED [ 79%]
+tests/direct/test_subscription_court.py::test_adjudicate_requires_disputed_state PASSED [ 81%]
+tests/direct/test_subscription_court.py::test_validator_disagrees_when_llm_changes PASSED [ 83%]
+tests/direct/test_subscription_court.py::test_validator_rejects_leader_error PASSED [ 85%]
+tests/direct/test_subscription_court.py::test_exact_consensus_rejects_nearby_split[4500] PASSED [ 87%]
+tests/direct/test_subscription_court.py::test_exact_consensus_rejects_nearby_split[5500] PASSED [ 88%]
+tests/direct/test_subscription_court.py::test_exact_consensus_split_pays_exact_amounts PASSED [ 90%]
+tests/direct/test_subscription_court.py::test_exact_consensus_full_release_split_10000 PASSED [ 92%]
+tests/direct/test_subscription_court.py::test_exact_consensus_refund_zero PASSED [ 94%]
+tests/direct/test_subscription_court.py::test_exact_consensus_release_keeps_exact_full_period PASSED [ 96%]
+tests/direct/test_subscription_court.py::test_exact_consensus_refund_rejects_split_share PASSED [ 98%]
+tests/direct/test_subscription_court.py::test_confidence_tolerance_kept_within_20 PASSED [100%]
+
+============================= 54 passed in 37.84s ==============================
